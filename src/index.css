@@ -58,3 +58,20 @@ a:hover {
 .text-cacao-oscuro {
   color: #e9e5e5; /* marrón oscuro cálido */
 }
+
+.navbar-link {
+  background-color: white;
+  color: #3b2f2f;
+  border: 2px solid #3b2f2f;
+  transition: all 0.2s ease;
+}
+.navbar-link:hover {
+  background-color: #3b2f2f;
+  color: white;
+}
+footer a {
+  color: white !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}

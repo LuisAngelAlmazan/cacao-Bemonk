@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 interface Producto {
   id: number;
@@ -7,70 +7,86 @@ interface Producto {
   imagen: string;
 }
 
-const Producto = () => {
-  const productos: Producto[] = [
-    {
-      id: 1,
-      nombre: "Chocolate Clásico",
-      descripcion: "El sabor puro del cacao 100% natural.",
-      imagen: "/producto1.png",
-    },
-    {
-      id: 2,
-      nombre: "Chocolate Amargo",
-      descripcion: "Intenso y saludable, sin azúcar añadida.",
-      imagen: "/producto2.png",
-    },
-    {
-      id: 3,
-      nombre: "Chocolate con Almendras",
-      descripcion: "Crujientes almendras con cacao puro.",
-      imagen: "/producto3.png",
-    },
-  ];
+const productos: Producto[] = [
+  {
+    id: 1,
+    nombre: "Chocolate Clásico",
+    descripcion: "El sabor puro del cacao 100% natural.",
+    imagen: "/producto1.png",
+  },
+  {
+    id: 2,
+    nombre: "Chocolate Amargo",
+    descripcion: "Intenso y saludable, sin azúcar añadida.",
+    imagen: "/producto2.png",
+  },
+  {
+    id: 3,
+    nombre: "Chocolate con Almendras",
+    descripcion: "Crujientes almendras con cacao puro.",
+    imagen: "/producto3.png",
+  },
+];
 
-  // Aquí tipamos el estado: puede ser Producto o null
+const Producto = () => {
   const [productoSeleccionado, setProductoSeleccionado] = useState<Producto | null>(null);
 
-  return (
-    <section id="producto" className="text-cacaoDark py-20">
-      <h2 className="text-4xl font-bold mb-6 text-center">Nuestro Producto</h2>
+  // Cerrar modal con Esc
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProductoSeleccionado(null);
+    };
+    if (productoSeleccionado) window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [productoSeleccionado]);
 
-      {/* Grid de productos */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-6xl mx-auto">
+  return (
+    <section id="producto" className="py-20 bg-gradient-to-b from-white via-cream to-white">
+      <h2 className="text-4xl font-bold mb-10 text-center text-gray-700">Nuestro Producto</h2>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
         {productos.map((producto) => (
-          <div
+          <button
             key={producto.id}
             onClick={() => setProductoSeleccionado(producto)}
-            className="cursor-pointer rounded-lg overflow-hidden shadow-lg bg-[#5c4033] hover:shadow-2xl transition-shadow duration-300"
+            className="rounded-2xl overflow-hidden shadow-md bg-[#f9f6f2] hover:shadow-xl hover:scale-105 transition-all duration-300 outline-none"
+            tabIndex={0}
+            aria-label={`Ver detalles de ${producto.nombre}`}
           >
-            <img src={producto.imagen} alt={producto.nombre} className="w-full h-60 object-cover" />
-            <div className="p-4 text-white">
-              <h3 className="text-xl font-bold">{producto.nombre}</h3>
+            <img src={producto.imagen} alt={producto.nombre} className="w-full h-56 object-cover" loading="lazy" />
+            <div className="p-4 text-gray-800">
+              <h3 className="text-xl font-bold mb-2">{producto.nombre}</h3>
               <p className="text-sm">{producto.descripcion}</p>
             </div>
-          </div>
+          </button>
         ))}
       </div>
-
-      {/* Modal de producto ampliado */}
       {productoSeleccionado && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-50"
           onClick={() => setProductoSeleccionado(null)}
+          aria-modal="true"
+          role="dialog"
         >
           <div
-            className="bg-white rounded-lg overflow-hidden shadow-xl max-w-lg w-full"
+            className="bg-white rounded-2xl overflow-hidden shadow-2xl max-w-md w-full animate-fadeIn relative"
             onClick={(e) => e.stopPropagation()}
           >
+            <button
+              className="absolute top-2 right-2 bg-gray-200 hover:bg-gray-400 text-gray-600 rounded-full p-2 transition"
+              aria-label="Cerrar"
+              onClick={() => setProductoSeleccionado(null)}
+            >
+              <svg width={24} height={24} fill="none" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+            </button>
             <img
               src={productoSeleccionado.imagen}
               alt={productoSeleccionado.nombre}
-              className="w-full h-80 object-cover"
+              className="w-full h-64 object-cover"
+              loading="lazy"
             />
             <div className="p-6">
-              <h3 className="text-2xl font-bold">{productoSeleccionado.nombre}</h3>
-              <p className="mt-2">{productoSeleccionado.descripcion}</p>
+              <h3 className="text-2xl font-bold text-gray-700">{productoSeleccionado.nombre}</h3>
+              <p className="mt-2 text-gray-600">{productoSeleccionado.descripcion}</p>
             </div>
           </div>
         </div>

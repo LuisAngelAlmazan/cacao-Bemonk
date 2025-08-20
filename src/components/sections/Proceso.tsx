@@ -22,28 +22,32 @@ const Proceso = () => {
       id: 4,
       titulo: "Empaquetado",
       descripcion: "Envasamos manteniendo la frescura y pureza del chocolate.",
-      imagen: "/proceso4.png",
+      imagen: "/proceso3.png",
     },
   ];
 
   return (
-    <section id="proceso" className="text-cacaoDark py-20">
+    <section
+      id="proceso"
+      className="py-20 bg-gradient-to-b from-white via-cream to-white text-gray-800"
+    >
       <h2 className="text-4xl font-bold mb-12 text-center">Proceso de Producción</h2>
-      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 px-4">
         {pasos.map((paso) => (
           <div
             key={paso.id}
-            className="bg-cacaoLight/10 rounded-xl p-6 shadow-md hover:shadow-lg hover:bg-cacaoLight/20 transition duration-300 text-center"
+            className="rounded-2xl p-6 bg-white shadow-md hover:shadow-xl hover:scale-105 border border-gray-100 transition-all duration-300 text-center"
           >
-            <div className="w-32 h-32 mx-auto mb-4"> {/* Aumentamos de w-20 h-20 a w-32 h-32 */}
+            <div className="w-full h-96 mx-auto mb-5 flex items-center justify-center bg-cream rounded-full shadow-inner">
               <img
                 src={paso.imagen}
                 alt={paso.titulo}
-                className="w-full h-full object-contain"
+                className="w-full h-96 object-cover"
+                loading="lazy"
               />
             </div>
             <h3 className="text-xl font-semibold mb-2">{paso.titulo}</h3>
-            <p className="text-base text-cacaoLight">{paso.descripcion}</p>
+            <p className="text-base text-gray-600">{paso.descripcion}</p>
           </div>
         ))}
       </div>

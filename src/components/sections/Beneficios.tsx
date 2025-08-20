@@ -5,8 +5,8 @@ const Beneficios = () => (
   >
     <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 items-center">
       {/* Imagen Infográfica */}
-      <div className="rounded-lg overflow-hidden shadow-lg">
-        <img src="/beneficios.jpg" alt="Beneficios del cacao" className="w-full h-auto" />
+      <div className="rounded-lg overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+        <img src="/beneficios.jpg" alt="Beneficios del cacao" className="w-full h-auto" loading="lazy" />
       </div>
 
       {/* Lista con texto mejorado */}

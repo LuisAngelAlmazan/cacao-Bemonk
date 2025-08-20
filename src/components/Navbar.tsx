@@ -7,28 +7,30 @@ const Navbar = () => {
 
   return (
     <nav
-      className="fixed top-0 left-0 w-full bg-white shadow-md z-50 px-6 py-4 border-b border-gray-300"
+      className="fixed top-0 left-0 w-full z-50 px-6 py-3 bg-white/95 shadow-lg border-b border-gray-200"
       role="navigation"
       aria-label="Main Navigation"
+      style={{
+        backdropFilter: "blur(4px)",
+        WebkitBackdropFilter: "blur(4px)",
+      }}
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
         {/* Logo */}
         <a
           href="#inicio"
-          className="text-3xl font-extrabold select-none cursor-pointer transition-colors duration-200
-                     hover:text-cacaoDark hover:scale-105"
+          className="text-2xl font-bold select-none cursor-pointer text-gray-800 tracking-wide transition hover:text-gray-600"
         >
           Bemonk
         </a>
 
         {/* Menú Desktop */}
-        <ul className="hidden md:flex space-x-6">
+        <ul className="hidden md:flex items-center space-x-4">
           {menuItems.map((item) => (
             <li key={item}>
               <a
                 href={`#${item.toLowerCase()}`}
-                className="px-4 py-2 rounded-md font-semibold text-sm text-cacaoDark border-2 border-cacaoDark bg-white
-                           hover:bg-cacaoDark hover:text-white transition-colors duration-200"
+                className="px-3 py-2 rounded-md font-medium text-gray-700 hover:text-white hover:bg-gray-700 transition"
               >
                 {item}
               </a>
@@ -38,7 +40,7 @@ const Navbar = () => {
 
         {/* Botón hamburguesa móvil */}
         <button
-          className="md:hidden text-cacaoDark focus:outline-none p-2 rounded-md hover:bg-gray-200 transition"
+          className="md:hidden text-gray-700 focus:outline-none p-2 rounded hover:bg-gray-200 transition"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
           aria-expanded={isOpen}
@@ -62,13 +64,12 @@ const Navbar = () => {
 
       {/* Menú Móvil */}
       {isOpen && (
-        <ul className="md:hidden mt-2 bg-white border-t border-gray-200 shadow-sm flex flex-col items-center space-y-2 py-4">
+        <ul className="md:hidden mt-2 bg-white/95 border-t border-gray-200 shadow flex flex-col items-center space-y-2 py-4 rounded-b-lg">
           {menuItems.map((item) => (
             <li key={item}>
               <a
                 href={`#${item.toLowerCase()}`}
-                className="block px-6 py-2 rounded-md font-semibold text-base text-cacaoDark border-2 border-cacaoDark bg-white
-                           hover:bg-cacaoDark hover:text-white transition-colors duration-200"
+                className="block px-6 py-2 rounded-md font-medium text-gray-700 hover:text-white hover:bg-gray-700 transition"
                 onClick={() => setIsOpen(false)}
               >
                 {item}
